@@ -1,24 +1,32 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { useMemo, useState, useEffect } from "react"
+import { useState, useEffect } from "react"
+
+type Particle = {
+  id: number
+  x: number
+  delay: number
+  duration: number
+  size: number
+}
 
 export function BalletParticles() {
   const [windowHeight, setWindowHeight] = useState(1000)
+  const [particles, setParticles] = useState<Particle[]>([])
 
   useEffect(() => {
-    // Set actual window height on client side
+    // Valores aleatórios só no cliente, para evitar erro de hidratação
     setWindowHeight(window.innerHeight)
-  }, [])
-
-  const particles = useMemo(() => {
-    return Array.from({ length: 20 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      delay: Math.random() * 5,
-      duration: 8 + Math.random() * 4,
-      size: 2 + Math.random() * 3,
-    }))
+    setParticles(
+      Array.from({ length: 20 }, (_, i) => ({
+        id: i,
+        x: Math.random() * 100,
+        delay: Math.random() * 5,
+        duration: 8 + Math.random() * 4,
+        size: 2 + Math.random() * 3,
+      })),
+    )
   }, [])
 
   return (

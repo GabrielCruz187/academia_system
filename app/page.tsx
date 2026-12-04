@@ -13,6 +13,7 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import { ChevronDown } from "lucide-react"
 import Image from "next/image"
+import { BALLET_CLASSES } from "@/lib/classes-data"
 
 const letters = "CORPUS MARIA".split("")
 
@@ -400,17 +401,7 @@ export default function Home() {
             whileInView="whileInView"
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4"
           >
-            {[
-              // Segunda-feira
-              { name: "Segunda-feira - 17:30 às 18:30", age: "4, 5 e 6 anos", time: "Segunda-feira" },
-              { name: "Segunda-feira - 18:30 às 19:30", age: "7, 8 e 9 anos", time: "Segunda-feira" },
-              { name: "Segunda-feira - 19:30 às 20:30", age: "13, 14, 15, 16 e 17 anos", time: "Segunda-feira" },
-              // Terça-feira
-              { name: "Terça-feira - 9:30 às 10:30", age: "4, 5 e 6 anos", time: "Terça-feira" },
-              { name: "Terça-feira - 17:30 às 18:30", age: "4, 5 e 6 anos", time: "Terça-feira" },
-              { name: "Terça-feira - 18:30 às 19:30", age: "10, 11 e 12 anos", time: "Terça-feira" },
-              { name: "Terça-feira - 19:30 às 20:30", age: "10, 11 e 12 anos", time: "Terça-feira" },
-            ].map((classe, idx) => (
+            {BALLET_CLASSES.map((classe, idx) => (
               <motion.div
                 key={idx}
                 variants={fadeInUp}
@@ -430,9 +421,12 @@ export default function Home() {
                 }}
                 className="bg-white/40 backdrop-blur border border-primary/10 rounded-xl p-6 text-center hover:bg-white/60 transition-colors"
               >
-                <h3 className="text-lg font-light text-foreground mb-2">{classe.name}</h3>
-                <p className="text-sm text-foreground/60 font-light mb-3">{classe.age}</p>
-                <p className="text-xs text-primary font-light">{classe.time}</p>
+                <p className="text-xs text-primary font-light uppercase tracking-widest mb-2">
+                  {classe.day} · {classe.period}
+                </p>
+                <h3 className="text-2xl font-light text-foreground mb-1">{classe.time}</h3>
+                <p className="text-base font-light text-foreground mb-1">{classe.level}</p>
+                <p className="text-sm text-foreground/60 font-light">{classe.ageLabel}</p>
               </motion.div>
             ))}
           </motion.div>

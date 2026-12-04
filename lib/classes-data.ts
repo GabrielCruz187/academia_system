@@ -1,63 +1,46 @@
 export interface ClassSchedule {
   day: string
+  period: string
   time: string
+  level: string
   minAge: number
   maxAge: number
+  ageLabel: string
   displayName: string
 }
 
+function makeClass(
+  day: string,
+  period: string,
+  time: string,
+  level: string,
+  minAge: number,
+  maxAge: number,
+  ageLabel: string,
+): ClassSchedule {
+  return {
+    day,
+    period,
+    time,
+    level,
+    minAge,
+    maxAge,
+    ageLabel,
+    displayName: `${day} de ${period.toLowerCase()}, ${time} - ${level} (${ageLabel})`,
+  }
+}
+
 export const BALLET_CLASSES: ClassSchedule[] = [
-  // Segunda-feira
-  {
-    day: "Segunda-feira",
-    time: "17:30 - 18:30",
-    minAge: 4,
-    maxAge: 6,
-    displayName: "Segunda-feira, 17:30 às 18:30 (4, 5 e 6 anos)",
-  },
-  {
-    day: "Segunda-feira",
-    time: "18:30 - 19:30",
-    minAge: 7,
-    maxAge: 9,
-    displayName: "Segunda-feira, 18:30 às 19:30 (7, 8 e 9 anos)",
-  },
-  {
-    day: "Segunda-feira",
-    time: "19:30 - 20:30",
-    minAge: 13,
-    maxAge: 17,
-    displayName: "Segunda-feira, 19:30 às 20:30 (13 a 17 anos)",
-  },
-  // Terça-feira
-  {
-    day: "Terça-feira",
-    time: "09:30 - 10:30",
-    minAge: 4,
-    maxAge: 6,
-    displayName: "Terça-feira, 09:30 às 10:30 (4, 5 e 6 anos)",
-  },
-  {
-    day: "Terça-feira",
-    time: "17:30 - 18:30",
-    minAge: 4,
-    maxAge: 6,
-    displayName: "Terça-feira, 17:30 às 18:30 (4, 5 e 6 anos)",
-  },
-  {
-    day: "Terça-feira",
-    time: "18:30 - 19:30",
-    minAge: 10,
-    maxAge: 12,
-    displayName: "Terça-feira, 18:30 às 19:30 (10, 11 e 12 anos)",
-  },
-  {
-    day: "Terça-feira",
-    time: "19:30 - 20:30",
-    minAge: 10,
-    maxAge: 12,
-    displayName: "Terça-feira, 19:30 às 20:30 (10, 11 e 12 anos)",
-  },
+  // Terça-feira - manhã
+  makeClass("Terça-feira", "Manhã", "9:00", "Infantil 2", 7, 9, "7, 8 e 9 anos"),
+  makeClass("Terça-feira", "Manhã", "10:00", "Infantil 1", 4, 6, "4, 5 e 6 anos"),
+  // Terça-feira - tarde
+  makeClass("Terça-feira", "Tarde", "14:00", "Adulta", 15, 17, "15, 16 e 17 anos"),
+  makeClass("Terça-feira", "Tarde", "15:00", "Intermediária 2", 10, 12, "10, 11 e 12 anos"),
+  // Sábado - manhã
+  makeClass("Sábado", "Manhã", "8:00", "Intermediária 1", 13, 14, "13 e 14 anos"),
+  makeClass("Sábado", "Manhã", "9:00", "Infantil 1", 4, 6, "4, 5 e 6 anos"),
+  makeClass("Sábado", "Manhã", "10:00", "Infantil 2", 7, 9, "7, 8 e 9 anos"),
 ]
 
 // Calculate age based on birthdate
