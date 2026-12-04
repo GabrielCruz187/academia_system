@@ -14,6 +14,7 @@ import { motion } from "framer-motion"
 import { ChevronDown } from "lucide-react"
 import Image from "next/image"
 import { BALLET_CLASSES } from "@/lib/classes-data"
+import { useClassAvailability } from "@/lib/use-class-availability"
 
 const letters = "CORPUS MARIA".split("")
 
@@ -68,6 +69,7 @@ const sectionReveal = {
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { isFull } = useClassAvailability()
 
   return (
     <div className="relative min-h-screen">
@@ -427,6 +429,11 @@ export default function Home() {
                 <h3 className="text-2xl font-light text-foreground mb-1">{classe.time}</h3>
                 <p className="text-base font-light text-foreground mb-1">{classe.level}</p>
                 <p className="text-sm text-foreground/60 font-light">{classe.ageLabel}</p>
+                {isFull(classe) && (
+                  <p className="mt-3 inline-block rounded-full bg-red-50 border border-red-200/60 px-3 py-1 text-xs font-medium text-red-700">
+                    Esgotado
+                  </p>
+                )}
               </motion.div>
             ))}
           </motion.div>

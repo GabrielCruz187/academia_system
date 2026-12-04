@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { motion, AnimatePresence } from "framer-motion"
 import { createClient } from "@/lib/supabase/client"
 import { calculateAge, getAvailableClasses, type ClassSchedule } from "@/lib/classes-data"
+import { useClassAvailability } from "@/lib/use-class-availability"
 
 export default function MatriculaPage() {
   const router = useRouter()
@@ -21,6 +22,7 @@ export default function MatriculaPage() {
   const [calculatedAge, setCalculatedAge] = useState<number | null>(null)
   const [availableClasses, setAvailableClasses] = useState<ClassSchedule[]>([])
   const [selectedClass, setSelectedClass] = useState<string>("")
+  const { counts, refresh, isFull, spotsLeft } = useClassAvailability()
 
   const [formData, setFormData] = useState({
     full_name: "",
@@ -38,18 +40,17 @@ export default function MatriculaPage() {
       const classes = getAvailableClasses(age)
       setAvailableClasses(classes)
 
-      // Auto-select first available class if only one option
-      if (classes.length === 1) {
-        setSelectedClass(classes[0].displayName)
-      } else if (classes.length === 0) {
-        setSelectedClass("")
-      }
+      // Seleciona sozinha se só houver uma turma com vaga; limpa se a escolhida esgotou
+      const open = classes.filter((c) => !isFull(c))
+      setSelectedClass((prev) =>
+        open.length === 1 ? open[0].displayName : open.some((c) => c.displayName === prev) ? prev : "",
+      )
     } else {
       setCalculatedAge(null)
       setAvailableClasses([])
       setSelectedClass("")
     }
-  }, [formData.date_of_birth])
+  }, [formData.date_of_birth, counts])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
@@ -74,6 +75,14 @@ export default function MatriculaPage() {
 
       if (!selectedClass) {
         throw new Error("Por favor, selecione uma turma")
+      }
+
+      // Confere as vagas de novo na hora de enviar (outra pessoa pode ter pegado a última)
+      const freshCounts = await refresh()
+      const chosen = availableClasses.find((c) => c.displayName === selectedClass)
+      if (chosen && isFull(chosen, freshCounts)) {
+        setSelectedClass("")
+        throw new Error("Esta turma acabou de esgotar. Escolha outra turma disponível.")
       }
 
       // Validar formato do CPF
@@ -249,17 +258,63 @@ export default function MatriculaPage() {
                       </SelectTrigger>
                       <SelectContent>
                         {availableClasses.map((classItem, idx) => (
-                          <SelectItem key={idx} value={classItem.displayName}>
+                          <SelectItem key={idx} value={classItem.displayName} disabled={isFull(classItem)}>
                             {classItem.displayName}
+                            {isFull(classItem) ? " — ESGOTADO" : ""}
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
-                    <p className="text-xs text-muted-foreground font-light">
-                      {availableClasses.length === 1
-                        ? "Apenas uma turma disponível para esta faixa etária"
-                        : `${availableClasses.length} turmas disponíveis para esta faixa etária`}
-                    </p>
+                    {availableClasses.every((c) => isFull(c)) ? (
+                      <div role="alert" className="bg-red-50/80 border border-red-200/40 rounded-lg p-4 space-y-1">
+                        <p className="text-sm font-medium text-red-700">Turmas esgotadas</p>
+                        {availableClasses.map((c) => (
+                          <p key={c.displayName} className="text-sm font-light text-red-700">
+                            {c.day} de {c.period.toLowerCase()}, {c.time} ({c.level}): esgotada
+                          </p>
+                        ))}
+                        <p className="text-xs font-light text-red-700/80 pt-1">
+                          Entre em contato com a academia para entrar na lista de espera.
+                        </p>
+                      </div>
+                    ) : availableClasses.some((c) => isFull(c)) ? (
+                      <div role="status" className="bg-amber-50/80 border border-amber-200/40 rounded-lg p-4 space-y-2">
+                        {availableClasses
+                          .filter((c) => isFull(c))
+                          .map((full) => (
+                            <p key={full.displayName} className="text-sm font-light text-amber-800">
+                              A turma de {full.day} de {full.period.toLowerCase()} ({full.time}) está esgotada.
+                            </p>
+                          ))}
+                        {availableClasses
+                          .filter((c) => !isFull(c))
+                          .map((open) => (
+                            <div key={open.displayName} className="flex flex-wrap items-center gap-3">
+                              <p className="text-sm font-light text-amber-800">
+                                Ainda há vaga em: {open.day} de {open.period.toLowerCase()}, {open.time}
+                                {Number.isFinite(spotsLeft(open)) ? ` (${spotsLeft(open)} vagas)` : ""}.
+                              </p>
+                              {selectedClass !== open.displayName && (
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => setSelectedClass(open.displayName)}
+                                  className="rounded-full font-light"
+                                >
+                                  Escolher esta turma
+                                </Button>
+                              )}
+                            </div>
+                          ))}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-muted-foreground font-light">
+                        {availableClasses.length === 1
+                          ? "Apenas uma turma disponível para esta faixa etária"
+                          : `${availableClasses.length} turmas disponíveis para esta faixa etária`}
+                      </p>
+                    )}
                   </motion.div>
                 ) : (
                   <motion.div
