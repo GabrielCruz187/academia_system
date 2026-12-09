@@ -509,7 +509,7 @@ export default function Home() {
                 <div className="space-y-2 text-center text-sm text-foreground/70 font-light">
                   <p>Bailarina do Corpu's Maria há mais de 10 anos</p>
                   <p>Monitora responsável pelas coreografias infantis</p>
-                  <p className="text-primary font-normal mt-4">Diretora de marketing do Corpu's Maria</p>
+                  <p className="text-primary font-normal mt-4">Professora</p>
                 </div>
               </div>
             </motion.div>
@@ -520,16 +520,16 @@ export default function Home() {
             >
               <div className="aspect-[3/4] overflow-hidden">
                 <img
-                  src="/rafa.jfif"
-                  alt="Rafaela Zanella"
+                  src="/Manu.jpeg"
+                  alt="Manuela Pan"
                   className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
               </div>
               <div className="p-8">
-                <h3 className="text-xl font-light text-foreground mb-2 text-center">RAFAELA ZANELLA</h3>
+                <h3 className="text-xl font-light text-foreground mb-2 text-center">MANUELA PAN</h3>
                 <div className="space-y-2 text-center text-sm text-foreground/70 font-light">
-                  <p>Bailarina do Corpu's Maria há 8 anos</p>
-                  <p>Monitora e responsável pela recreação artística</p>
+                  <p>Bailarina do Corpus Maria há mais de 10 anos</p>
+                  <p className="text-primary font-normal mt-4">Auxiliar e monitora das turmas infantis</p>
                 </div>
               </div>
             </motion.div>
