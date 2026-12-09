@@ -15,6 +15,7 @@ import { ChevronDown } from "lucide-react"
 import Image from "next/image"
 import { BALLET_CLASSES } from "@/lib/classes-data"
 import { useClassAvailability } from "@/lib/use-class-availability"
+import { whatsappLink } from "@/lib/academy"
 
 const letters = "CORPUS MARIA".split("")
 
@@ -433,6 +434,16 @@ export default function Home() {
                   <p className="mt-3 inline-block rounded-full bg-red-50 border border-red-200/60 px-3 py-1 text-xs font-medium text-red-700">
                     Esgotado
                   </p>
+                )}
+                {isFull(classe) && (
+                  <a
+                    href={whatsappLink(`Olá! A turma ${classe.level} de ${classe.day} (${classe.time}) está esgotada. Gostaria de entrar na lista de espera.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 block text-xs font-light text-green-700 underline underline-offset-2 hover:text-green-800"
+                  >
+                    Falar no WhatsApp
+                  </a>
                 )}
               </motion.div>
             ))}

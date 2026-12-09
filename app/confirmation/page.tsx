@@ -1,5 +1,6 @@
 "use client"
 
+import { ACADEMY_WHATSAPP } from "@/lib/academy"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
@@ -28,7 +29,7 @@ function ConfirmacaoContent() {
   }
 
   const handleNotifyAcademy = () => {
-    const academyPhone = "5499010633" // (54) 99901-0633
+    const academyPhone = ACADEMY_WHATSAPP
 
     const message = encodeURIComponent(
       `🩰 *NOVA MATRÍCULA RECEBIDA*\n\n` +

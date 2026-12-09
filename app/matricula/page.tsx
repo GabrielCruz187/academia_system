@@ -12,6 +12,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { createClient } from "@/lib/supabase/client"
 import { calculateAge, getAvailableClasses, type ClassSchedule } from "@/lib/classes-data"
 import { useClassAvailability } from "@/lib/use-class-availability"
+import { WhatsAppButton } from "@/components/whatsapp-button"
 
 export default function MatriculaPage() {
   const router = useRouter()
@@ -51,6 +52,10 @@ export default function MatriculaPage() {
       setSelectedClass("")
     }
   }, [formData.date_of_birth, counts])
+
+  const whatsappMessage = (situation: string) =>
+    `Olá! Estou na página de matrícula da Corpus Maria${formData.full_name ? ` para ${formData.full_name}` : ""}` +
+    `${calculatedAge !== null ? ` (${calculatedAge} anos)` : ""}. ${situation} Podemos conversar?`
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
@@ -273,9 +278,13 @@ export default function MatriculaPage() {
                             {c.day} de {c.period.toLowerCase()}, {c.time} ({c.level}): esgotada
                           </p>
                         ))}
-                        <p className="text-xs font-light text-red-700/80 pt-1">
-                          Entre em contato com a academia para entrar na lista de espera.
+                        <p className="text-sm font-light text-red-700 pt-2">
+                          Fale com a academia para entrar na lista de espera ou saber de novas turmas:
                         </p>
+                        <WhatsAppButton
+                          className="mt-2 w-full sm:w-auto"
+                          message={whatsappMessage("As turmas do Infantil 1 estão esgotadas e gostaria de entrar na lista de espera.")}
+                        />
                       </div>
                     ) : availableClasses.some((c) => isFull(c)) ? (
                       <div role="status" className="bg-amber-50/80 border border-amber-200/40 rounded-lg p-4 space-y-2">
@@ -307,6 +316,14 @@ export default function MatriculaPage() {
                               )}
                             </div>
                           ))}
+                        <div className="flex flex-wrap items-center gap-3 border-t border-amber-200/60 pt-3">
+                          <p className="text-sm font-light text-amber-800">Prefere outro horário? Converse com a academia:</p>
+                          <WhatsAppButton
+                            message={whatsappMessage("A turma que eu queria esgotou e gostaria de ver outras opções de horário.")}
+                          >
+                            Chamar no WhatsApp
+                          </WhatsAppButton>
+                        </div>
                       </div>
                     ) : (
                       <p className="text-xs text-muted-foreground font-light">

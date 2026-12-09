@@ -1,3 +1,4 @@
+import { ACADEMY_WHATSAPP } from "@/lib/academy"
 import { NextResponse } from "next/server"
 
 export async function POST(request: Request) {
@@ -6,7 +7,7 @@ export async function POST(request: Request) {
     const { studentName, responsiblePhone, selectedClass, age, cpf } = body
 
     // Número do WhatsApp da academia
-    const academyPhone = "5499910633" // (54) 99901-0633
+    const academyPhone = ACADEMY_WHATSAPP
 
     // Criar mensagem formatada com todas as informações
     const message = `🩰 *NOVA MATRÍCULA - CORPUS MARIA*
